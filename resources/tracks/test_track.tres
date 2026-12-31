@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="TrackConfig" format=3 uid="uid://dx4cinlqs0kpx"]
+
+[ext_resource type="AudioStream" uid="uid://ckfd85l4ybdqk" path="res://resources/tracks/39-Le-Perv.ogg" id="1_13rl8"]
+[ext_resource type="Script" uid="uid://cbnegiu88v7a4" path="res://scripts/rhythm/track_config.gd" id="1_ql500"]
+
+[resource]
+script = ExtResource("1_ql500")
+track_id = &"test_120"
+display_name = "test_120BPM"
+audio_stream = ExtResource("1_13rl8")
+metadata/_custom_type_script = "uid://cbnegiu88v7a4"

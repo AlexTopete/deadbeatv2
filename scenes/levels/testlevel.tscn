@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://bekx1ujr23hnu"]
+
+[ext_resource type="PackedScene" uid="uid://cmjjxdrnc506m" path="res://scenes/player/player.tscn" id="1_b81ow"]
+[ext_resource type="Texture2D" uid="uid://c5uduehhtuygp" path="res://icon.svg" id="1_wopdt"]
+[ext_resource type="Script" uid="uid://coapd7w81bqu0" path="res://scripts/rhythm/beat_debug_hud.gd" id="3_gwqra"]
+[ext_resource type="Resource" uid="uid://dx4cinlqs0kpx" path="res://resources/tracks/test_track.tres" id="4_r1rxo"]
+
+[sub_resource type="Environment" id="Environment_wopdt"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wopdt"]
+albedo_texture = ExtResource("1_wopdt")
+emission_texture = ExtResource("1_wopdt")
+ao_light_affect = 1.0
+
+[node name="world" type="Node3D" unique_id=1931700835]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=454048238]
+environment = SubResource("Environment_wopdt")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=328554858]
+transform = Transform3D(0.0020118465, -0.99998844, 0.0043503502, 0.9460339, 0.0033130469, 0.3240505, -0.32406116, 0.0034636403, 0.9460298, -57.19527, 55.34694, 0)
+
+[node name="Objects" type="Node3D" parent="WorldEnvironment" unique_id=1773485840]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="WorldEnvironment/Objects" unique_id=1023909434]
+transform = Transform3D(40, 0, 0, 0, 0.5, 0, 0, 0, 40, 0, 0.029628754, 0)
+use_collision = true
+material = SubResource("StandardMaterial3D_wopdt")
+
+[node name="Player" parent="." unique_id=16398166 instance=ExtResource("1_b81ow")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3843814, 0)
+
+[node name="BeatDebugHUD" type="CanvasLayer" parent="." unique_id=2047864914]
+script = ExtResource("3_gwqra")
+test_track = ExtResource("4_r1rxo")
