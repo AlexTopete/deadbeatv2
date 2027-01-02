@@ -1,0 +1,1027 @@
+﻿=== .gitignore ===
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+
+=== .editorconfig ===
+root = true
+
+[*]
+charset = utf-8
+
+
+=== .gitattributes ===
+# Normalize EOL for all files that Git considers text files.
+* text=auto eol=lf
+
+
+=== project.godot ===
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Deadbeat"
+config/features=PackedStringArray("4.8", "Forward Plus")
+config/icon="res://icon.svg"
+
+[audio]
+
+buses/default_bus_layout="uid://bbhjg8ty7cjy6"
+
+[autoload]
+
+BeatClock="*uid://df0o1n1i20261"
+
+[display]
+
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[gui]
+
+common/auto_focus_strategy=1
+
+[input]
+
+move_left={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"pressed": false,
+"keycode": 0,
+"physical_keycode": 65,
+"key_label": 0,
+"unicode": 97,
+"location": 0,
+"echo": false,
+"script": null
+)]
+}
+move_right={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"pressed": false,
+"keycode": 0,
+"physical_keycode": 68,
+"key_label": 0,
+"unicode": 100,
+"location": 0,
+"echo": false,
+"script": null
+)]
+}
+move_forward={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"pressed": false,
+"keycode": 0,
+"physical_keycode": 87,
+"key_label": 0,
+"unicode": 119,
+"location": 0,
+"echo": false,
+"script": null
+)]
+}
+move_back={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"pressed": false,
+"keycode": 0,
+"physical_keycode": 83,
+"key_label": 0,
+"unicode": 115,
+"location": 0,
+"echo": false,
+"script": null
+)]
+}
+jump={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"pressed": false,
+"keycode": 0,
+"physical_keycode": 32,
+"key_label": 0,
+"unicode": 32,
+"location": 0,
+"echo": false,
+"script": null
+)]
+}
+shoot={
+"deadzone": 0.2,
+"events": [Object(InputEventMouseButton,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"button_mask": 0,
+"position": Vector2(0, 0),
+"global_position": Vector2(0, 0),
+"factor": 1.0,
+"button_index": 1,
+"canceled": false,
+"pressed": false,
+"double_click": false,
+"script": null
+)]
+}
+dash={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"pressed": false,
+"keycode": 0,
+"physical_keycode": 4194325,
+"key_label": 0,
+"unicode": 0,
+"location": 0,
+"echo": false,
+"script": null
+)]
+}
+reload={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"pressed": false,
+"keycode": 0,
+"physical_keycode": 82,
+"key_label": 0,
+"unicode": 114,
+"location": 0,
+"echo": false,
+"script": null
+)]
+}
+
+[input_devices]
+
+joypads/ignore_joypad_on_unfocused_application=true
+
+[physics]
+
+3d/physics_engine="Jolt Physics"
+3d/default_gravity=15.0
+
+[rendering]
+
+rendering_device/driver.windows="d3d12"
+lights_and_shadows/multi_bounce_occlusion/enabled=true
+
+[shader_globals]
+
+rhythm_beat_phase={
+"type": "float",
+"value": 0.0
+}
+rhythm_on_beat_pulse={
+"type": "float",
+"value": 0.0
+}
+rhythm_off_beat_pulse={
+"type": "float",
+"value": 0.0
+}
+rhythm_bpm={
+"type": "float",
+"value": 120.0
+}
+
+
+=== default_bus_layout.tres ===
+[gd_resource type="AudioBusLayout" format=3 uid="uid://bbhjg8ty7cjy6"]
+
+[resource]
+bus/1/name = &"Music"
+bus/1/solo = false
+bus/1/mute = false
+bus/1/bypass_fx = false
+bus/1/volume_db = 0.0
+bus/1/send = &"Master"
+bus/2/name = &"SFX"
+bus/2/solo = false
+bus/2/mute = false
+bus/2/bypass_fx = false
+bus/2/volume_db = 0.0
+bus/2/send = &"Master"
+
+
+=== resources/tracks/39-Le-Perv.ogg.import ===
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://ckfd85l4ybdqk"
+path="res://.godot/imported/39-Le-Perv.ogg-f836ac1660e25074c2dcd8b03e59cb8e.oggvorbisstr"
+
+[deps]
+
+source_file="res://resources/tracks/39-Le-Perv.ogg"
+dest_files=["res://.godot/imported/39-Le-Perv.ogg-f836ac1660e25074c2dcd8b03e59cb8e.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
+
+
+=== resources/tracks/test_track.tres ===
+[gd_resource type="Resource" script_class="TrackConfig" format=3 uid="uid://dx4cinlqs0kpx"]
+
+[ext_resource type="AudioStream" uid="uid://ckfd85l4ybdqk" path="res://resources/tracks/39-Le-Perv.ogg" id="1_13rl8"]
+[ext_resource type="Script" uid="uid://cbnegiu88v7a4" path="res://scripts/rhythm/track_config.gd" id="1_ql500"]
+
+[resource]
+script = ExtResource("1_ql500")
+track_id = &"test_120"
+display_name = "test_120BPM"
+audio_stream = ExtResource("1_13rl8")
+metadata/_custom_type_script = "uid://cbnegiu88v7a4"
+
+
+=== scenes/levels/testlevel.tscn ===
+[gd_scene format=3 uid="uid://bekx1ujr23hnu"]
+
+[ext_resource type="PackedScene" uid="uid://cmjjxdrnc506m" path="res://scenes/player/player.tscn" id="1_b81ow"]
+[ext_resource type="Texture2D" uid="uid://c5uduehhtuygp" path="res://icon.svg" id="1_wopdt"]
+[ext_resource type="Script" uid="uid://coapd7w81bqu0" path="res://scripts/rhythm/beat_debug_hud.gd" id="3_gwqra"]
+[ext_resource type="Resource" uid="uid://dx4cinlqs0kpx" path="res://resources/tracks/test_track.tres" id="4_r1rxo"]
+
+[sub_resource type="Environment" id="Environment_wopdt"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wopdt"]
+albedo_texture = ExtResource("1_wopdt")
+emission_texture = ExtResource("1_wopdt")
+ao_light_affect = 1.0
+
+[node name="world" type="Node3D" unique_id=1931700835]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=454048238]
+environment = SubResource("Environment_wopdt")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=328554858]
+transform = Transform3D(0.0020118465, -0.99998844, 0.0043503502, 0.9460339, 0.0033130469, 0.3240505, -0.32406116, 0.0034636403, 0.9460298, -57.19527, 55.34694, 0)
+
+[node name="Objects" type="Node3D" parent="WorldEnvironment" unique_id=1773485840]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="WorldEnvironment/Objects" unique_id=1023909434]
+transform = Transform3D(40, 0, 0, 0, 0.5, 0, 0, 0, 40, 0, 0.029628754, 0)
+use_collision = true
+material = SubResource("StandardMaterial3D_wopdt")
+
+[node name="Player" parent="." unique_id=16398166 instance=ExtResource("1_b81ow")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3843814, 0)
+
+[node name="BeatDebugHUD" type="CanvasLayer" parent="." unique_id=2047864914]
+script = ExtResource("3_gwqra")
+test_track = ExtResource("4_r1rxo")
+
+
+=== scenes/player/player.tscn ===
+[gd_scene format=3 uid="uid://cmjjxdrnc506m"]
+
+[ext_resource type="Script" uid="uid://twnxbvdmmcqd" path="res://scripts/player/player.gd" id="1_8afob"]
+[ext_resource type="Script" uid="uid://dye5iwnkbhcyb" path="res://scripts/player/head.gd" id="2_dovo2"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_x7p2l"]
+height = 1.8
+
+[node name="Player" type="CharacterBody3D" unique_id=16398166]
+script = ExtResource("1_8afob")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=883425910]
+shape = SubResource("CapsuleShape3D_x7p2l")
+
+[node name="head" type="Node3D" parent="." unique_id=2086324743]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+script = ExtResource("2_dovo2")
+
+[node name="Camera3D" type="Camera3D" parent="head" unique_id=793296337]
+
+
+=== scripts/player/head.gd ===
+extends Node3D
+var sensibility = 0.2
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED);
+	
+
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion:
+		get_parent().rotate_y(deg_to_rad(-event.relative.x * sensibility))
+		rotate_x(deg_to_rad(-event.relative.y * sensibility))
+		rotation.x = clampf(rotation.x, deg_to_rad(-90), deg_to_rad(90))
+
+
+=== scripts/player/player.gd ===
+extends CharacterBody3D
+
+
+const SPEED = 10.0
+const JUMP_VELOCITY = 9
+
+
+func _physics_process(delta: float) -> void:
+	# Add the gravity.
+	if not is_on_floor():
+		velocity += get_gravity() * delta * 1.8
+
+	# Handle jump.
+	if Input.is_action_just_pressed("jump") and is_on_floor():
+		velocity.y = JUMP_VELOCITY
+
+	# Get the input direction and handle the movement/deceleration.
+	var input_dir := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+	if direction:
+		velocity.x = direction.x * SPEED
+		velocity.z = direction.z * SPEED
+	else:
+		velocity.x = move_toward(velocity.x, 0, SPEED)
+		velocity.z = move_toward(velocity.z, 0, SPEED)
+
+	move_and_slide()
+
+
+=== scripts/rhythm/audio_calibration.gd ===
+class_name AudioCalibration
+extends RefCounted
+
+const SETTINGS_PATH := "user://settings.cfg"
+const SECTION_AUDIO := "audio"
+const KEY_USER_LATENCY_MS := "user_latency_ms"
+const MIN_LATENCY_MS := -300.0
+const MAX_LATENCY_MS := 500.0
+
+
+static func load_user_latency_ms() -> float:
+	var cfg := ConfigFile.new()
+	var err := cfg.load(SETTINGS_PATH)
+	if err != OK:
+		return 0.0
+	var value: float = cfg.get_value(SECTION_AUDIO, KEY_USER_LATENCY_MS, 0.0)
+	return clampf(value, MIN_LATENCY_MS, MAX_LATENCY_MS)
+
+
+static func save_user_latency_ms(latency_ms: float) -> Error:
+	var cfg := ConfigFile.new()
+	# Load existing file first so we don't wipe unrelated future settings.
+	cfg.load(SETTINGS_PATH)
+	cfg.set_value(
+		SECTION_AUDIO,
+		KEY_USER_LATENCY_MS,
+		clampf(latency_ms, MIN_LATENCY_MS, MAX_LATENCY_MS)
+	)
+	return cfg.save(SETTINGS_PATH)
+
+
+=== scripts/rhythm/beat_clock.gd ===
+extends Node
+## relojk centralizado y sincronizado al motor 
+
+signal track_started(track: TrackConfig)
+signal track_stopped()
+signal track_looped(loop_count: int)
+## Fires during negative pre-roll/latency count-in (e.g. -4, -3, -2, -1).
+signal count_in_beat(beat_index: int)
+signal on_beat(beat_index: int, beat_in_measure: int)
+signal off_beat(beat_index: int, beat_in_measure: int)
+signal step_tick(step_index: int, step_in_measure: int, is_on_beat: bool, is_off_beat: bool)
+signal measure_tick(measure_index: int)
+
+const MAX_CATCHUP_STEPS := 4
+const LOOP_WRAP_THRESHOLD_SEC := 0.5
+const MUSIC_BUS := &"Music"
+
+#Read-only runtime state
+var active_track: TrackConfig = null
+## latencia del hardware en ms (+ values delay the beat to match late audio, e.g. Bluetooth).
+var user_latency_ms: float = 0.0
+var is_running: bool = false
+var is_paused: bool = false
+
+var song_time: float = 0.0
+var song_beat: float = 0.0
+var song_step: float = 0.0
+## Continuous sawtooth phase in [0.0, 1.0): 0.0 = exact beat crossing.
+var on_beat_phase: float = 0.0
+## Continuous sawtooth phase in [0.0, 1.0): 0.0 = exact half-beat crossing.
+var off_beat_phase: float = 0.0
+
+var current_beat: int = -1
+var current_step: int = -1
+var current_measure: int = -1
+var loop_count: int = 0
+
+var seconds_per_beat: float = 0.5
+var seconds_per_step: float = 0.125
+
+#Internals
+var _player: AudioStreamPlayer
+var _prev_song_time: float = -INF
+var _last_raw_playback_pos: float = 0.0
+var _last_step: int = -1
+var _last_beat: int = -1
+var _last_measure: int = -1
+var _last_continuous_off_beat: int = -1
+var _last_count_in_beat: int = 0
+
+
+func _ready() -> void:
+	user_latency_ms = AudioCalibration.load_user_latency_ms()
+
+	_player = AudioStreamPlayer.new()
+	_player.name = "MusicPlayer"
+	_player.bus = MUSIC_BUS
+	_player.process_mode = Node.PROCESS_MODE_PAUSABLE
+	_player.finished.connect(_on_audio_finished)
+	add_child(_player)
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PAUSED or what == NOTIFICATION_UNPAUSED:
+		# Prevent a bogus jitter clamp or catch-up burst right after pause transitions.
+		_prev_song_time = -INF
+
+
+# API PUBLICA
+
+func play_track(track: TrackConfig, start_paused: bool = false) -> bool:
+	if track == null:
+		push_error("BeatClock.play_track called with null TrackConfig.")
+		return false
+
+	var errors := track.get_validation_errors()
+	if not errors.is_empty():
+		push_error("Invalid TrackConfig '%s': %s" % [track.track_id, "; ".join(errors)])
+		return false
+
+	active_track = track
+	seconds_per_beat = track.get_seconds_per_beat()
+	seconds_per_step = track.get_seconds_per_step()
+	loop_count = 0
+	is_running = true
+	is_paused = start_paused
+
+	_reset_counters()
+
+	_player.stop()
+	_player.stream = track.audio_stream
+	_player.stream_paused = start_paused
+	_player.play(0.0)
+
+	track_started.emit(track)
+	return true
+
+
+func stop_track() -> void:
+	if not is_running and not _player.playing:
+		return
+	_player.stop()
+	_player.stream_paused = false
+	is_running = false
+	is_paused = false
+	_reset_counters()
+	track_stopped.emit()
+
+
+func restart_track() -> void:
+	if active_track == null:
+		return
+	play_track(active_track, false)
+
+
+func set_paused(paused: bool) -> void:
+	if not is_running or is_paused == paused:
+		return
+	is_paused = paused
+	_player.stream_paused = paused
+	if not paused:
+		_prev_song_time = -INF
+
+
+func set_user_latency_ms(latency_ms: float, save_to_disk: bool = true) -> void:
+	user_latency_ms = clampf(
+		latency_ms,
+		AudioCalibration.MIN_LATENCY_MS,
+		AudioCalibration.MAX_LATENCY_MS
+	)
+	# dejar que song_time se mueva adelante o atars inmediatamente cuando se configura la latencia en vivo
+	_prev_song_time = -INF
+	if save_to_disk:
+		AudioCalibration.save_user_latency_ms(user_latency_ms)
+
+
+func get_output_latency_ms() -> float:
+	return AudioServer.get_output_latency() * 1000.0
+
+
+# Core clock tick (corre en _process, nunca _physics_process)
+
+func _process(_delta: float) -> void:
+	if not is_running or is_paused or active_track == null or not _player.playing:
+		return
+
+	var raw_pos := _player.get_playback_position()
+
+	# Detect seamless stream loop wrap (e.g., OGG with Loop enabled in Import settings).
+	if raw_pos < _last_raw_playback_pos - LOOP_WRAP_THRESHOLD_SEC:
+		_handle_loop_wrap()
+	_last_raw_playback_pos = raw_pos
+
+	# Godot official audio-sync formula.
+	var computed_time := (
+		raw_pos
+		+ AudioServer.get_time_since_last_mix()
+		- AudioServer.get_output_latency()
+		- active_track.song_offset_sec
+		- (user_latency_ms / 1000.0)
+	)
+
+	# Guard against rare backward jitter between audio mix buffers.
+	if computed_time < _prev_song_time:
+		song_time = _prev_song_time
+	else:
+		song_time = computed_time
+		_prev_song_time = song_time
+
+	# Continuous timing & phases (smooth even while song_time < 0.0 during pre-roll).
+	song_beat = song_time / seconds_per_beat
+	song_step = song_time / seconds_per_step
+	on_beat_phase = fposmod(song_beat, 1.0)
+	off_beat_phase = fposmod(song_beat + 0.5, 1.0)
+
+	# Handle pre-roll / negative latency startup window.
+	if song_time < 0.0:
+		var neg_beat := floori(song_beat)
+		if neg_beat < 0 and neg_beat != _last_count_in_beat:
+			_last_count_in_beat = neg_beat
+			count_in_beat.emit(neg_beat)
+		return
+
+	_advance_discrete_grid()
+
+
+func _advance_discrete_grid() -> void:
+	var target_step := floori(song_step)
+	var steps_per_beat := active_track.steps_per_beat
+	var steps_per_measure := active_track.get_steps_per_measure()
+	var has_exact_off_beat := active_track.get_effective_off_beat_step() >= 0
+
+	# Cap catch-up on massive hitches (e.g., Alt-Tab / debugger breakpoint).
+	if target_step - _last_step > MAX_CATCHUP_STEPS:
+		_last_step = target_step - 1
+		@warning_ignore("integer_division")
+		_last_beat = (_last_step / steps_per_beat) if _last_step >= 0 else -1
+		@warning_ignore("integer_division")
+		_last_measure = (_last_step / steps_per_measure) if _last_step >= 0 else -1
+		if not has_exact_off_beat:
+			_last_continuous_off_beat = floori(song_beat - 0.5) - 1
+
+	while _last_step < target_step:
+		_last_step += 1
+		current_step = _last_step
+
+		var step_in_measure := posmod(current_step, steps_per_measure)
+		var is_on := active_track.is_step_on_beat(current_step)
+		var is_off := active_track.is_step_off_beat(current_step)
+
+		step_tick.emit(current_step, step_in_measure, is_on, is_off)
+
+		if is_on:
+			@warning_ignore("integer_division")
+			var beat_idx := current_step / steps_per_beat
+			if beat_idx > _last_beat:
+				_last_beat = beat_idx
+				current_beat = beat_idx
+				var beat_in_measure := posmod(beat_idx, active_track.beats_per_measure)
+				if beat_in_measure == 0:
+					@warning_ignore("integer_division")
+					var measure_idx := beat_idx / active_track.beats_per_measure
+					if measure_idx > _last_measure:
+						_last_measure = measure_idx
+						current_measure = measure_idx
+						measure_tick.emit(measure_idx)
+				on_beat.emit(beat_idx, beat_in_measure)
+
+		if has_exact_off_beat and is_off:
+			@warning_ignore("integer_division")
+			var off_beat_idx := current_step / steps_per_beat
+			var off_beat_in_measure := posmod(off_beat_idx, active_track.beats_per_measure)
+			off_beat.emit(off_beat_idx, off_beat_in_measure)
+
+	# Fallback for odd subdivisions (e.g., triplets with off_beat_step_index == -1):
+	# still guarantees a steady half-beat off_beat pulse.
+	if not has_exact_off_beat and song_beat >= 0.5:
+		var target_off := floori(song_beat - 0.5)
+		if target_off - _last_continuous_off_beat > MAX_CATCHUP_STEPS:
+			_last_continuous_off_beat = target_off - 1
+		while _last_continuous_off_beat < target_off:
+			_last_continuous_off_beat += 1
+			var off_in_measure := posmod(_last_continuous_off_beat, active_track.beats_per_measure)
+			off_beat.emit(_last_continuous_off_beat, off_in_measure)
+
+
+func _reset_counters() -> void:
+	song_time = 0.0
+	song_beat = 0.0
+	song_step = 0.0
+	on_beat_phase = 0.0
+	off_beat_phase = 0.0
+	current_beat = -1
+	current_step = -1
+	current_measure = -1
+	_prev_song_time = -INF
+	_last_raw_playback_pos = 0.0
+	_last_step = -1
+	_last_beat = -1
+	_last_measure = -1
+	_last_continuous_off_beat = -1
+	_last_count_in_beat = 0
+
+
+func _handle_loop_wrap() -> void:
+	loop_count += 1
+	_reset_counters()
+	track_looped.emit(loop_count)
+
+
+func _on_audio_finished() -> void:
+	if not is_running or is_paused or active_track == null:
+		return
+	if active_track.looping:
+		_handle_loop_wrap()
+		_player.play(0.0)
+	else:
+		stop_track()
+
+
+=== scripts/rhythm/beat_debug_hud.gd ===
+extends CanvasLayer
+
+@export var test_track: TrackConfig
+@export var auto_play: bool = true
+
+var _info_label: Label
+var _on_rect: ColorRect
+var _off_rect: ColorRect
+var _on_flash: float = 0.0
+var _off_flash: float = 0.0
+var _last_event: String = "-"
+
+
+func _ready() -> void:
+	_build_ui()
+	BeatClock.on_beat.connect(_on_beat)
+	BeatClock.off_beat.connect(_on_off_beat)
+	BeatClock.measure_tick.connect(_on_measure)
+
+	if auto_play and test_track != null:
+		BeatClock.play_track(test_track)
+
+
+func _exit_tree() -> void:
+	if BeatClock.on_beat.is_connected(_on_beat):
+		BeatClock.on_beat.disconnect(_on_beat)
+	if BeatClock.off_beat.is_connected(_on_off_beat):
+		BeatClock.off_beat.disconnect(_on_off_beat)
+	if BeatClock.measure_tick.is_connected(_on_measure):
+		BeatClock.measure_tick.disconnect(_on_measure)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not (event is InputEventKey and event.pressed and not event.echo):
+		return
+	match event.keycode:
+		KEY_P:
+			BeatClock.set_paused(not BeatClock.is_paused)
+		KEY_BRACKETLEFT:
+			BeatClock.set_user_latency_ms(BeatClock.user_latency_ms - 5.0)
+		KEY_BRACKETRIGHT:
+			BeatClock.set_user_latency_ms(BeatClock.user_latency_ms + 5.0)
+		KEY_BACKSPACE:
+			BeatClock.restart_track()
+
+
+func _process(delta: float) -> void:
+	_on_flash = maxf(0.0, _on_flash - delta * 6.0)
+	_off_flash = maxf(0.0, _off_flash - delta * 6.0)
+
+	_on_rect.color = Color(0.2, 0.2, 0.2).lerp(Color(0.2, 1.0, 0.4), _on_flash)
+	_off_rect.color = Color(0.2, 0.2, 0.2).lerp(Color(1.0, 0.6, 0.1), _off_flash)
+
+	var track_name := BeatClock.active_track.display_name if BeatClock.active_track else "None"
+	_info_label.text = (
+		"Track: %s | BPM: %.1f | Loop: %d | %s\n"
+		+ "song_time: %.3fs | song_beat: %.2f | step: %d | beat: %d | measure: %d\n"
+		+ "on_phase: %.2f | off_phase: %.2f | out_lat: %.1fms | user_lat: %.1fms\n"
+		+ "Last event: %s   [P] Pause  [Backspace] Restart  [[ / ]] Latency Â±5ms"
+	) % [
+		track_name,
+		BeatClock.active_track.bpm if BeatClock.active_track else 0.0,
+		BeatClock.loop_count,
+		"PAUSED" if BeatClock.is_paused else ("PLAYING" if BeatClock.is_running else "STOPPED"),
+		BeatClock.song_time,
+		BeatClock.song_beat,
+		BeatClock.current_step,
+		BeatClock.current_beat,
+		BeatClock.current_measure,
+		BeatClock.on_beat_phase,
+		BeatClock.off_beat_phase,
+		BeatClock.get_output_latency_ms(),
+		BeatClock.user_latency_ms,
+		_last_event,
+	]
+
+
+func _on_beat(beat_index: int, beat_in_measure: int) -> void:
+	_on_flash = 1.0
+	_last_event = "ON_BEAT %d (bar %d)" % [beat_index, beat_in_measure + 1]
+
+
+func _on_off_beat(beat_index: int, beat_in_measure: int) -> void:
+	_off_flash = 1.0
+	_last_event = "OFF_BEAT %d (bar %d)" % [beat_index, beat_in_measure + 1]
+
+
+func _on_measure(measure_index: int) -> void:
+	_last_event = "MEASURE %d" % [measure_index + 1]
+
+
+func _build_ui() -> void:
+	var panel := VBoxContainer.new()
+	panel.position = Vector2(16, 16)
+	add_child(panel)
+
+	_info_label = Label.new()
+	panel.add_child(_info_label)
+
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 12)
+	panel.add_child(row)
+
+	_on_rect = ColorRect.new()
+	_on_rect.custom_minimum_size = Vector2(64, 64)
+	row.add_child(_on_rect)
+
+	_off_rect = ColorRect.new()
+	_off_rect.custom_minimum_size = Vector2(64, 64)
+	row.add_child(_off_rect)
+
+
+=== scripts/rhythm/rhythm_types.gd ===
+class_name RhythmTypes
+extends RefCounted
+
+enum Judgment {
+	MISS,
+	GOOD,
+	PERFECT,
+}
+
+enum PulseKind {
+	ON_BEAT,
+	OFF_BEAT,
+	BOTH_PULSES,
+	ANY_STEP,
+}
+
+# IDs para las acciones 
+const ACTION_SHOOT: StringName = &"shoot"
+const ACTION_RELOAD: StringName = &"reload"
+const ACTION_PUMP: StringName = &"pump"
+const ACTION_DASH: StringName = &"dash"
+const ACTION_JUMP: StringName = &"jump"
+
+
+class TimingResult extends RefCounted:
+	var judgment: Judgment = Judgment.MISS
+	## error en milisegundos : negativo = early, positivo = late
+	var delta_ms: float = 0.0
+	var target_step: int = -1
+	var target_beat: float = -1.0
+	var action_id: StringName = &""
+	var is_late: bool = false
+
+	static func make(
+		p_judgment: Judgment,
+		p_delta_ms: float,
+		p_target_step: int,
+		p_target_beat: float,
+		p_action_id: StringName
+	) -> TimingResult:
+		var r := TimingResult.new()
+		r.judgment = p_judgment
+		r.delta_ms = p_delta_ms
+		r.target_step = p_target_step
+		r.target_beat = p_target_beat
+		r.action_id = p_action_id
+		r.is_late = p_delta_ms > 0.0
+		return r
+
+	func is_hit() -> bool:
+		return judgment != Judgment.MISS
+
+
+class QueuedAction extends RefCounted:
+	var action_id: StringName = &""
+	var result: TimingResult
+	var enqueued_song_time: float = 0.0
+	var payload: Dictionary = {}
+
+	static func make(
+		p_action_id: StringName,
+		p_result: TimingResult,
+		p_song_time: float,
+		p_payload: Dictionary = {}
+	) -> QueuedAction:
+		var q := QueuedAction.new()
+		q.action_id = p_action_id
+		q.result = p_result
+		q.enqueued_song_time = p_song_time
+		q.payload = p_payload
+		return q
+
+
+=== scripts/rhythm/track_config.gd ===
+class_name TrackConfig
+extends Resource
+
+@export_group("Track Info")
+@export var track_id: StringName = &""
+@export var display_name: String = ""
+@export var audio_stream: AudioStream
+@export var looping: bool = true
+
+@export_group("Timing")
+@export_range(20.0, 300.0, 0.1) var bpm: float = 120.0
+## silencio antes del primer beat en segundos
+@export var song_offset_sec: float = 0.0
+@export_range(1, 16, 1) var beats_per_measure: int = 4
+## subdivisiones por beat: 1 = negras, 2 = corcheas, 3 = tresillos, 4 = semicorcheas.
+@export_range(1, 8, 1) var steps_per_beat: int = 4
+## si lo dejas en -1 se hace automatico el beat / offbeat (solo si steps_per_beat es UN NUMERO PAR).
+## poner explicitamente en (0 .. steps_per_beat - 1) para sub divisiones impar como tresillos. 
+@export var off_beat_step_index: int = -1
+
+@export_group("Hit Windows (ms)")
+## ventans simetricas (+/- ms sobre el grid exacto).
+@export_range(5.0, 150.0, 1.0) var perfect_window_ms: float = 50.0
+@export_range(10.0, 250.0, 1.0) var good_window_ms: float = 105.0
+
+@export_group("Action Grids")
+## Optional per-action step masks (0 = inactive, non-zero = active).
+## Length is typically beats_per_measure * steps_per_beat (e.g., 16 for 4/4 in 16ths),
+## but any length wraps cleanly via modulo.
+## Leave an action omitted/empty to fall back to the default pulse rule.
+@export var action_masks: Dictionary[StringName, PackedByteArray] = {}
+
+
+func get_seconds_per_beat() -> float:
+	return 60.0 / bpm
+
+
+func get_seconds_per_step() -> float:
+	return get_seconds_per_beat() / float(steps_per_beat)
+
+
+func get_steps_per_measure() -> int:
+	return beats_per_measure * steps_per_beat
+
+
+## Returns the step index within a single beat (0..steps_per_beat-1) used for
+## discrete off-beat ticks, or -1 if the subdivision has no exact integer half-beat.
+@warning_ignore("integer_division")
+func get_effective_off_beat_step() -> int:
+	if off_beat_step_index >= 0:
+		return clampi(off_beat_step_index, 0, steps_per_beat - 1)
+	if steps_per_beat % 2 == 0:
+		return steps_per_beat / 2
+	return -1
+
+
+func is_step_on_beat(step_index: int) -> bool:
+	return step_index >= 0 and posmod(step_index, steps_per_beat) == 0
+
+
+func is_step_off_beat(step_index: int) -> bool:
+	var off_step := get_effective_off_beat_step()
+	return step_index >= 0 and off_step >= 0 and posmod(step_index, steps_per_beat) == off_step
+
+
+func is_step_active_for_action(
+	step_index: int,
+	action_id: StringName,
+	default_pulse: RhythmTypes.PulseKind = RhythmTypes.PulseKind.ON_BEAT
+) -> bool:
+	if step_index < 0:
+		return false
+
+	if action_masks.has(action_id):
+		var mask: PackedByteArray = action_masks[action_id]
+		if not mask.is_empty():
+			return mask[posmod(step_index, mask.size())] != 0
+
+	match default_pulse:
+		RhythmTypes.PulseKind.ON_BEAT:
+			return is_step_on_beat(step_index)
+		RhythmTypes.PulseKind.OFF_BEAT:
+			return is_step_off_beat(step_index)
+		RhythmTypes.PulseKind.BOTH_PULSES:
+			return is_step_on_beat(step_index) or is_step_off_beat(step_index)
+		RhythmTypes.PulseKind.ANY_STEP:
+			return true
+	return false
+
+
+func get_validation_errors() -> PackedStringArray:
+	var errors := PackedStringArray()
+	if audio_stream == null:
+		errors.append("audio_stream is not assigned.")
+	if bpm <= 0.0:
+		errors.append("bpm must be > 0.")
+	if steps_per_beat < 1:
+		errors.append("steps_per_beat must be >= 1.")
+	if beats_per_measure < 1:
+		errors.append("beats_per_measure must be >= 1.")
+	if good_window_ms < perfect_window_ms:
+		errors.append("good_window_ms should be >= perfect_window_ms.")
+	if off_beat_step_index >= steps_per_beat:
+		errors.append("off_beat_step_index must be < steps_per_beat.")
+	return errors
+
+

@@ -9,53 +9,56 @@ extends Resource
 
 @export_group("Timing")
 @export_range(20.0, 300.0, 0.1) var bpm: float = 120.0
-## silencio antes del primer beat en segundos
+## Silencio antes del primer beat en segundos
 @export var song_offset_sec: float = 0.0
 @export_range(1, 16, 1) var beats_per_measure: int = 4
-## subdivisiones por beat: 1 = negras, 2 = corcheas, 3 = tresillos, 4 = semicorcheas.
+## Subdivisiones por beat: 1 = negras, 2 = corcheas, 3 = tresillos, 4 = semicorcheas
 @export_range(1, 8, 1) var steps_per_beat: int = 4
-## si lo dejas en -1 se hace automatico el beat / offbeat (solo si steps_per_beat es UN NUMERO PAR).
-## poner explicitamente en (0 .. steps_per_beat - 1) para sub divisiones impar como tresillos. 
-@export var off_beat_step_index: int = -1
-
-@export_group("Hit Windows (ms)")
-## ventans simetricas (+/- ms sobre el grid exacto).
-@export_range(5.0, 150.0, 1.0) var perfect_window_ms: float = 50.0
-@export_range(10.0, 250.0, 1.0) var good_window_ms: float = 105.0
+## -1 = calculo automatico del contratiempo ( si steps_per_beat es par)
+##para subdivisiones impares (x ejemplo: tresillos), usa un indice explícito en 1...(steps_per_beat - 1)
+@export_range(-1, 7, 1) var off_beat_step_index: int = -1
 
 @export_group("Action Grids")
-## Optional per-action step masks (0 = inactive, non-zero = active).
-## Length is typically beats_per_measure * steps_per_beat (e.g., 16 for 4/4 in 16ths),
-## but any length wraps cleanly via modulo.
-## Leave an action omitted/empty to fall back to the default pulse rule.
+## Mascaras opcionales por accion (0 = inactivo, otro de 0 = activo)
+## La longitud suele ser beats_per_measure * steps_per_beat
+##pero cualquier longitud envuelve de forma limpia con modulo
+## Si una accion se omite o esta vacia usa la regla de pulso por defecto
 @export var action_masks: Dictionary[StringName, PackedByteArray] = {}
 
 
 func get_seconds_per_beat() -> float:
+	if not is_finite(bpm) or bpm <= 0.0:
+		push_error("TrackConfig '%s': invalid bpm (%s); defaulting to 120.0 BPM." % [track_id, bpm])
+		return 0.5
 	return 60.0 / bpm
 
 
 func get_seconds_per_step() -> float:
+	if steps_per_beat < 1:
+		push_error("TrackConfig '%s': invalid steps_per_beat (%d); defaulting to 1." % [track_id, steps_per_beat])
+		return get_seconds_per_beat()
 	return get_seconds_per_beat() / float(steps_per_beat)
 
 
 func get_steps_per_measure() -> int:
-	return beats_per_measure * steps_per_beat
+	return maxi(beats_per_measure, 1) * maxi(steps_per_beat, 1)
 
 
-## Returns the step index within a single beat (0..steps_per_beat-1) used for
-## discrete off-beat ticks, or -1 if the subdivision has no exact integer half-beat.
+## Devuelve el indice de paso dentro de un beat (1..steps_per_beat-1) usado para
+## ticks de off_beat (o -1 si no hay una mitad entera exacta)
 @warning_ignore("integer_division")
 func get_effective_off_beat_step() -> int:
-	if off_beat_step_index >= 0:
-		return clampi(off_beat_step_index, 0, steps_per_beat - 1)
-	if steps_per_beat % 2 == 0:
+	if steps_per_beat < 2:
+		return -1
+	if off_beat_step_index >= 1:
+		return clampi(off_beat_step_index, 1, steps_per_beat - 1)
+	if off_beat_step_index == -1 and steps_per_beat % 2 == 0:
 		return steps_per_beat / 2
 	return -1
 
 
 func is_step_on_beat(step_index: int) -> bool:
-	return step_index >= 0 and posmod(step_index, steps_per_beat) == 0
+	return step_index >= 0 and steps_per_beat >= 1 and posmod(step_index, steps_per_beat) == 0
 
 
 func is_step_off_beat(step_index: int) -> bool:
@@ -92,14 +95,24 @@ func get_validation_errors() -> PackedStringArray:
 	var errors := PackedStringArray()
 	if audio_stream == null:
 		errors.append("audio_stream is not assigned.")
-	if bpm <= 0.0:
-		errors.append("bpm must be > 0.")
+	if not is_finite(bpm) or bpm <= 0.0:
+		errors.append("bpm must be a finite value > 0.")
+	if not is_finite(song_offset_sec):
+		errors.append("song_offset_sec must be finite.")
 	if steps_per_beat < 1:
 		errors.append("steps_per_beat must be >= 1.")
 	if beats_per_measure < 1:
 		errors.append("beats_per_measure must be >= 1.")
-	if good_window_ms < perfect_window_ms:
-		errors.append("good_window_ms should be >= perfect_window_ms.")
-	if off_beat_step_index >= steps_per_beat:
-		errors.append("off_beat_step_index must be < steps_per_beat.")
+	if off_beat_step_index < -1:
+		if steps_per_beat < 2:
+			errors.append("off_beat_step_index must be -1 when steps_per_beat < 2.")
+		else:
+			errors.append("off_beat_step_index must be -1 (auto) or in 1..%d." % (steps_per_beat - 1))
+	elif off_beat_step_index == 0:
+		errors.append("off_beat_step_index cannot be 0 (collides with on-beat).")
+	elif off_beat_step_index >= steps_per_beat:
+		errors.append(
+			"off_beat_step_index (%d) must be < steps_per_beat (%d)."
+			% [off_beat_step_index, steps_per_beat]
+		)
 	return errors

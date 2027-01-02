@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="TimingConfig" format=3 uid="uid://cjmqcl2ajbjmq"]
+
+[ext_resource type="Script" uid="uid://d1dxu7mgrk60f" path="res://scripts/rhythm/timing_config.gd" id="1_45hss"]
+
+[resource]
+script = ExtResource("1_45hss")
+metadata/_custom_type_script = "uid://d1dxu7mgrk60f"
